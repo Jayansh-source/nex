@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEX GPT Login</title>
+<style>
+body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#111; color:#fff; }
+.container { background:#222; padding:30px; border-radius:10px; width:320px; text-align:center; }
+input { width:90%; padding:10px; margin:10px 0; border-radius:5px; border:none; }
+button { padding:10px 20px; border:none; border-radius:5px; background:#4caf50; color:#fff; cursor:pointer; }
+button:hover { background:#45a049; }
+.error { color:#ff6b6b; font-size:0.9em; margin-bottom:8px; }
+.small { font-size:0.9em; color:#bbb; margin-top:12px; }
+.small a { color:#4fc3f7; text-decoration:none; }
+.small a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>NEX GPT Login</h2>
+  <input type="text" id="username" placeholder="Enter username">
+  <input type="text" id="key" placeholder="Enter key">
+  <div class="error" id="error"></div>
+  <button onclick="login()">Login</button>
+
+  <!-- new line -->
+  <div class="small">Don't have access key? <a id="getKeyLink" href="t.me/kokalas_bot" target="_blank">Get it now</a></div>
+</div>
+
+<script>
+  // set link from server-provided template variable
+  const accessLink = "{{ access_url }}";
+  document.getElementById('getKeyLink').href = accessLink || 'https://t.me/kokalas_bot';
+
+  async function login() {
+    const username = document.getElementById('username').value.trim();
+    const key = document.getElementById('key').value.trim();
+    const errorDiv = document.getElementById('error');
+    errorDiv.innerText = '';
+
+    if(!username || !key) { errorDiv.innerText = 'Both fields are required'; return; }
+
+    const res = await fetch('/validate_key', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({username, key})
+    });
+
+    const data = await res.json();
+    if(data.valid){
+      // success — redirect to main page
+      window.location.href = '/';
+    } else {
+      errorDiv.innerText = data.message || 'Invalid key';
+    }
+  }
+</script>
+</body>
+</html>

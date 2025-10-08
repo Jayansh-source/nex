@@ -1,0 +1,6 @@
+[
+  { "name": "VIP Key", "key": "dodo1", "expiry_minutes": 1440 },
+  { "name": "Test Key", "key": "dodo2", "expiry_minutes": 60 },
+   { "name": "VIP Key2", "key": "koko", "expiry_minutes": 0.5 },
+   { "name": "VIP Key3", "key": "nolimit", "expiry_minutes":9999999999999  }
+]
